@@ -1,4 +1,4 @@
-CFLAGS = -std=c99 -ffreestanding -nostdlib -Wall -Wextra
+CFLAGS = -std=c99 -ffreestanding -nostdlib -Wall -Wextra -m32
 LDFLAGS = -nostdlib -static
 
 all: mykernel.bin
@@ -13,7 +13,7 @@ mykernel.bin: boot.o kernel.o
 	gcc -m32 -T linker.ld -o mykernel.bin $(LDFLAGS) boot.o kernel.o -lgcc
 
 clean:
-	rm -f *.o mykernel.bin
+	rm -f *.o *.bin *.elf
 
 run: mykernel.bin
-	qemu-system-i386 -kernel mykernel.bin
+	qemu-system-i386 -kernel mykernel.bin -vga std
